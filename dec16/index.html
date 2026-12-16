@@ -122,6 +122,19 @@
   .chart { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px; margin: 0 0 12px; }
   .chart img { display: block; width: 100%; height: auto; border: 0; box-shadow: none; }
 
+  /* section dividers */
+  .slide.divider { background: var(--ink); color: var(--bg); }
+  .divider .wrap { min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .divider .kicker { color: #F0A36F; }
+  .divider .huge { font-size: clamp(88px, 30vw, 132px); font-weight: 800; line-height: .9; letter-spacing: -.04em; color: #F0A36F; margin: 0 0 6px; }
+  .divider h2 { font-size: clamp(28px, 8vw, 36px); margin-bottom: 6px; }
+  .divider .lead { color: #D9CBB8; margin-bottom: 18px; }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .toc a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: #3A2E26; color: var(--bg); text-decoration: none; font-size: 15px; }
+  .toc a:focus-visible { outline: 3px solid #F0A36F; outline-offset: 2px; }
+  .toc .k { flex: none; min-width: 30px; font-weight: 800; color: #F0A36F; font-variant-numeric: tabular-nums; }
+  .toc .chip { margin-left: auto; flex: none; }
+
   /* nav */
   .nav {
     position: absolute; left: 0; right: 0; bottom: 0; height: var(--nav-h);
@@ -173,6 +186,26 @@
       </div>
       <p class="note">Every money step was checked from both sides: what the rider is offered, what the customer is told, and what the database saved.</p>
       <p class="hint">Swipe or tap Next · tap a screenshot to enlarge</p>
+    </div>
+  </section>
+
+  <!-- Divider · fixes -->
+  <section class="slide divider" aria-label="Part 1: 8 fixes">
+    <div class="wrap">
+      <p class="kicker">Part 1 · what we fixed</p>
+      <p class="huge">8</p>
+      <h2>fixes, ready to review</h2>
+      <p class="lead">One page each, with screenshots from the phone test. Tap one to jump to it.</p>
+      <ol class="toc">
+        <li><a href="#3"><span class="k">1</span><span>Delivery fee checked on the server</span></a></li>
+        <li><a href="#4"><span class="k">2</span><span>Tighter order rules</span></a></li>
+        <li><a href="#5"><span class="k">3</span><span>Remit: “Send to” + reference</span></a></li>
+        <li><a href="#6"><span class="k">4</span><span>Delete my account</span></a></li>
+        <li><a href="#7"><span class="k">5</span><span>Update prompts</span></a></li>
+        <li><a href="#8"><span class="k">6</span><span>Photo of the store receipt</span></a></li>
+        <li><a href="#9"><span class="k">7</span><span>Messages show on top</span></a></li>
+        <li><a href="#10"><span class="k">8</span><span>Smaller gaps closed</span></a></li>
+      </ol>
     </div>
   </section>
 
@@ -287,6 +320,24 @@
         <figure><button type="button" data-lb><img src="img/gaps-cod.jpg" alt="Message: Cash on delivery (COD) is the only payment method for now." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">4</span>Payment methods: COD only</figcaption></figure>
       </div>
       <div class="tested"><span class="tick">✓</span><span>All seen on a fresh test account.</span></div>
+    </div>
+  </section>
+
+  <!-- Divider · bugs -->
+  <section class="slide divider" aria-label="Part 2: 7 new bugs">
+    <div class="wrap">
+      <p class="kicker">Part 2 · what the test found</p>
+      <p class="huge">7</p>
+      <h2>new bugs</h2>
+      <p class="lead">Six were already in the app before Dec 16. Each page starts with how a user would meet it.</p>
+      <ol class="toc">
+        <li><a href="#12"><span class="k">F6</span><span>Rider Home never stops reloading</span><span class="chip high">High</span></a></li>
+        <li><a href="#13"><span class="k">F1</span><span>Customer told the wrong fee</span><span class="chip high">High</span></a></li>
+        <li><a href="#14"><span class="k">F5</span><span>“Skip” gets around the receipt rule</span><span class="chip med">Medium</span></a></li>
+        <li><a href="#15"><span class="k">F7</span><span>Keyboard covers the field</span><span class="chip med">Medium</span></a></li>
+        <li><a href="#16"><span class="k">F2·F3</span><span>Admin never learns items were bought</span><span class="chip med">Medium</span></a></li>
+        <li><a href="#17"><span class="k">F4</span><span>+63 number blocks “Find a rider”</span><span class="chip low">Low</span></a></li>
+      </ol>
     </div>
   </section>
 
