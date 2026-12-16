@@ -333,7 +333,7 @@
         <li><span class="k">F1</span><span>Customer told the wrong fee</span><span class="chip high">High</span></li>
         <li><span class="k">F5</span><span>“Skip” gets around the receipt rule</span><span class="chip med">Medium</span></li>
         <li><span class="k">F7</span><span>Keyboard covers the field</span><span class="chip med">Medium</span></li>
-        <li><span class="k">F2·F3</span><span>Admin never learns items were bought</span><span class="chip med">Medium</span></li>
+        <li><span class="k">F2·F3</span><span>Admin never learns items were bought</span><span class="chip ok">F2 fixed</span></li>
         <li><span class="k">F4</span><span>+63 number blocks “Find a rider”</span><span class="chip low">Low</span></li>
       </ol>
     </div>
@@ -414,13 +414,13 @@
   <!-- F2 + F3 -->
   <section class="slide" aria-label="F2 and F3: admin never learns the rider already bought">
     <div class="wrap">
-      <p class="kicker">F2 · Medium · F3 · Low · admin site</p>
+      <p class="kicker">F2 · Medium · fixed · F3 · Low · admin site</p>
       <h2>Admin never learns the rider already bought the items</h2>
       <div class="scene"><span class="lbl">Scenario</span>An <span class="who">admin</span> cancels an order after rider Jun has already paid the store. The cancel screen should warn “the rider already bought the items”. <b>It never does</b>, and the order’s “Items bought” time is always empty, so the admin can’t tell when he bought them.</div>
       <ol class="steps">
         <li><span class="n">?</span><span>Both depend on the “items bought” time, and nothing ever saves it.</span></li>
         <li class="fix"><span class="n">✓</span><span><b>F3 fix:</b> the server saves the time when the order becomes “Items purchased”.</span></li>
-        <li class="fix"><span class="n">✓</span><span><b>F2 fix:</b> the warning also checks the order status. F2 comes from my Dec 16 fix, so I’ll fix it in that branch.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>F2 fixed (Dec 17):</b> the warning now also checks the order status. F2 came from a Dec 16 fix, so it was fixed in the same branch.</span></li>
       </ol>
     </div>
   </section>
