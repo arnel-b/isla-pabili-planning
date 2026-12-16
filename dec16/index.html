@@ -78,12 +78,6 @@
   .rounds { display: grid; gap: 8px; margin: 0 0 16px; }
   .round { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; background: var(--alt); border-radius: 14px; padding: 10px 12px; font-size: 15px; }
   .round .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
-  .stat b { display: block; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
-  .stat span { font-size: 13.5px; color: var(--muted); }
-  .stat.good b { color: var(--ok); }
-  .stat.bad b { color: var(--high); }
   .note { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
 
   /* fix slides */
@@ -179,10 +173,6 @@
         <div class="round"><span class="n">1</span><span>Phone is the <b>rider</b>, emulator the <b>customer</b></span></div>
         <div class="round"><span class="n">2</span><span>Roles swapped: phone orders, emulator delivers</span></div>
         <div class="round"><span class="n">3</span><span>Delete account, rider application, update prompts</span></div>
-      </div>
-      <div class="stats">
-        <div class="stat good"><b>18/18</b><span>checks passed</span></div>
-        <div class="stat bad"><b>7</b><span>new bugs found</span></div>
       </div>
       <p class="note">Every money step was checked from both sides: what the rider is offered, what the customer is told, and what the database saved.</p>
       <p class="hint">Swipe or tap Next · tap a screenshot to enlarge</p>
