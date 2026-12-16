@@ -181,7 +181,7 @@
       </div>
       <div class="stats">
         <div class="stat good"><b>18/18</b><span>checks passed</span></div>
-        <div class="stat bad"><b>7</b><span>new bugs found</span></div>
+        <div class="stat bad"><b>6</b><span>new bugs found</span></div>
       </div>
       <p class="note">Every money step was checked from both sides: what the rider is offered, what the customer is told, and what the database saved.</p>
       <p class="hint">Swipe or tap Next · tap a screenshot to enlarge</p>
@@ -311,7 +311,7 @@
     <div class="wrap">
       <p class="kicker">Fix 8 of 8 · database + app + admin</p>
       <h2>Smaller gaps closed</h2>
-      <div class="what">Consent box and “Referred by” on the rider application, a working Refresh while under review, a Terms page, and an admin cancel with a reason.</div>
+      <div class="what">Consent box and “Referred by” on the rider application, a working Refresh while under review, a Terms page, and an admin cancel with a reason that warns when the rider already bought the items.</div>
       <div class="shots three">
         <figure><button type="button" data-lb><img src="img/gaps-consent.jpg" alt="Rider application consent checkbox before Submit application" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Consent needed to submit</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/gaps-referred.jpg" alt="Rider application form with Referred by field" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>“Referred by” saved</figcaption></figure>
@@ -322,18 +322,18 @@
   </section>
 
   <!-- Divider · bugs -->
-  <section class="slide divider" aria-label="Part 2: 7 new bugs">
+  <section class="slide divider" aria-label="Part 2: 6 new bugs">
     <div class="wrap">
       <p class="kicker">Part 2 · what the test found</p>
-      <p class="huge">7</p>
+      <p class="huge">6</p>
       <h2>new bugs</h2>
-      <p class="lead">Six were already in the app before Dec 16. Each page starts with how a user would meet it.</p>
+      <p class="lead">All six were already in the app before Dec 16. Each page starts with how a user would meet it.</p>
       <ol class="toc">
         <li><span class="k">F6</span><span>Rider Home never stops reloading</span><span class="chip high">High</span></li>
         <li><span class="k">F1</span><span>Customer told the wrong fee</span><span class="chip high">High</span></li>
         <li><span class="k">F5</span><span>“Skip” gets around the receipt rule</span><span class="chip med">Medium</span></li>
         <li><span class="k">F7</span><span>Keyboard covers the field</span><span class="chip med">Medium</span></li>
-        <li><span class="k">F2·F3</span><span>Admin never learns items were bought</span><span class="chip ok">F2 fixed</span></li>
+        <li><span class="k">F3</span><span>“Items bought” time is never saved</span><span class="chip low">Low</span></li>
         <li><span class="k">F4</span><span>+63 number blocks “Find a rider”</span><span class="chip low">Low</span></li>
       </ol>
     </div>
@@ -411,16 +411,15 @@
     </div>
   </section>
 
-  <!-- F2 + F3 -->
-  <section class="slide" aria-label="F2 and F3: admin never learns the rider already bought">
+  <!-- F3 -->
+  <section class="slide" aria-label="F3: Items bought time is never saved">
     <div class="wrap">
-      <p class="kicker">F2 · Medium · fixed · F3 · Low · admin site</p>
-      <h2>Admin never learns the rider already bought the items</h2>
-      <div class="scene"><span class="lbl">Scenario</span>An <span class="who">admin</span> cancels an order after rider Jun has already paid the store. The cancel screen should warn “the rider already bought the items”. <b>It never does</b>, and the order’s “Items bought” time is always empty, so the admin can’t tell when he bought them.</div>
+      <p class="kicker">F3 · Low · admin site · in the app before Dec 16</p>
+      <h2>The “Items bought” time is never saved</h2>
+      <div class="scene"><span class="lbl">Scenario</span>An <span class="who">admin</span> opens an order to see <b>when</b> rider Jun bought the items. The “Items bought” line in the order’s timeline is always empty, so there is no record of when the store was paid.</div>
       <ol class="steps">
-        <li><span class="n">?</span><span>Both depend on the “items bought” time, and nothing ever saves it.</span></li>
-        <li class="fix"><span class="n">✓</span><span><b>F3 fix:</b> the server saves the time when the order becomes “Items purchased”.</span></li>
-        <li class="fix"><span class="n">✓</span><span><b>F2 fixed (Dec 17):</b> the warning now also checks the order status. F2 came from a Dec 16 fix, so it was fixed in the same branch.</span></li>
+        <li><span class="n">?</span><span>Nothing on the server fills in that time when the order becomes “Items purchased”.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>Fix:</b> the server saves the time at that step.</span></li>
       </ol>
     </div>
   </section>
