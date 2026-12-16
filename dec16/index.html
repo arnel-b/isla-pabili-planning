@@ -87,7 +87,11 @@
   .note { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
 
   /* fix slides */
-  .what { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 15px; margin: 0 0 14px; }
+  .what { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 12px; padding: 10px 12px; font-size: 15px; margin: 0 0 14px; }
+  .before { background: #FBEBE8; border-left: 4px solid var(--high); border-radius: 12px; padding: 10px 12px; font-size: 15px; margin: 0 0 8px; color: #3C3029; }
+  .what .lbl, .before .lbl { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+  .what .lbl { color: var(--ok); }
+  .before .lbl { color: var(--high); }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
   .shots.three { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   figure { margin: 0; }
@@ -211,9 +215,10 @@
   <!-- 2 · Fix 1 fee -->
   <section class="slide" aria-label="Fix 1: delivery fee checked on the server">
     <div class="wrap">
-      <p class="kicker">Fix 1 of 8 · database</p>
+      <p class="kicker">Fix 1 of 8 · PR #32 · database</p>
       <h2>The delivery fee is checked on the server</h2>
-      <div class="what">The fee saved on an order now always follows our fare table, whatever the phone sends.</div>
+      <div class="before"><span class="lbl">Before</span>Orders were saved with the delivery fee and total the phone sent, with no check on the server.</div>
+      <div class="what"><span class="lbl">Now</span>The fee saved on an order now always follows our fare table, whatever the phone sends.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/fee-offer.jpg" alt="Rider offer showing ₱69.00" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Rider is offered ₱69</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/fee-track.jpg" alt="Customer Track showing delivery fee ₱69.00 and To pay ₱419.00" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Customer’s Track: same ₱69</figcaption></figure>
@@ -225,9 +230,10 @@
   <!-- 3 · Fix 2 order rules -->
   <section class="slide" aria-label="Fix 2: order and commission rules">
     <div class="wrap">
-      <p class="kicker">Fix 2 of 8 · database</p>
+      <p class="kicker">Fix 2 of 8 · PR #33 · database</p>
       <h2>Tighter order rules</h2>
-      <div class="what">No cancel once the rider accepts. A delivered order stays final. Commission is always posted. Admin-only tools stay admin-only.</div>
+      <div class="before"><span class="lbl">Before</span>Some order rules were checked only by the app, not by the server, so a delivered order could still be changed and the commission missed.</div>
+      <div class="what"><span class="lbl">Now</span>No cancel once the rider accepts. A delivered order stays final. Commission is always posted. Admin-only tools stay admin-only.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/cancel-none.jpg" alt="Customer order sheet after the rider accepted, with no cancel button" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>After accept: no Cancel button</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/commission.jpg" alt="Rider Earnings: Weekly Remittance, pending ₱10.35" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>15% commission posted: ₱10.35 pending</figcaption></figure>
@@ -239,9 +245,10 @@
   <!-- 4 · Fix 3 remit -->
   <section class="slide" aria-label="Fix 3: remit with send to and reference">
     <div class="wrap">
-      <p class="kicker">Fix 3 of 8 · database + app</p>
+      <p class="kicker">Fix 3 of 8 · PR #34 · database + app</p>
       <h2>Remit: “Send to” and a reference number</h2>
-      <div class="what">The rider sees our GCash or Maya number. A reference number is required and can’t be used twice. Suspended riders can still remit.</div>
+      <div class="before"><span class="lbl">Before</span>The rider wasn’t told where to send the money. No reference number, so payments were hard to match. Suspended riders couldn’t remit at all.</div>
+      <div class="what"><span class="lbl">Now</span>The rider sees our GCash or Maya number. A reference number is required and can’t be used twice. Suspended riders can still remit.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/remit-sendto.jpg" alt="Remit form showing Send to 09171234567, IslaPabili Test Payee, and a reference number field" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>“Send to” number and name, reference field</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/remit-dupe.jpg" alt="Error: This reference number was already used for a remittance." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Reused reference refused</figcaption></figure>
@@ -253,9 +260,10 @@
   <!-- 5 · Fix 4 delete -->
   <section class="slide" aria-label="Fix 4: delete my account">
     <div class="wrap">
-      <p class="kicker">Fix 4 of 8 · database + app · needed for Google Play</p>
+      <p class="kicker">Fix 4 of 8 · PR #35 · database + app</p>
       <h2>Delete my account, inside the app</h2>
-      <div class="what">Profile → Help &amp; support → Delete my account. Type DELETE to confirm. Personal details are removed; past orders stay without them.</div>
+      <div class="before"><span class="lbl">Before</span>No way to delete an account in the app, only by asking support. Google Play requires it in the app.</div>
+      <div class="what"><span class="lbl">Now</span>Profile → Help &amp; support → Delete my account. Type DELETE to confirm. Personal details are removed; past orders stay without them.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/delete-refused.jpg" alt="Error: You have an order in progress. Finish or cancel it first, then try again." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Refused while an order is open</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/delete-dialog.jpg" alt="Delete your account dialog listing what is deleted" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>No open order: deleted, signed out</figcaption></figure>
@@ -267,9 +275,10 @@
   <!-- 6 · Fix 5 update prompts -->
   <section class="slide" aria-label="Fix 5: update prompts">
     <div class="wrap">
-      <p class="kicker">Fix 5 of 8 · app only</p>
+      <p class="kicker">Fix 5 of 8 · PR #36 · app only</p>
       <h2>Update prompts that work</h2>
-      <div class="what">A newer build shows “Update available” with Later. A build that is too old must update. Login errors now show where you can see them.</div>
+      <div class="before"><span class="lbl">Before</span>Every newer build was forced, with no “Later”. It was checked only at launch and could pop up mid-delivery. Login errors were hidden behind the sheet.</div>
+      <div class="what"><span class="lbl">Now</span>A newer build shows “Update available” with Later. A build that is too old must update. Prompts wait until a delivery or checkout is done. Login errors show where you can see them.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/update-optional.jpg" alt="Update available, with Download update and Later" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Optional: “Later” waits 24 h</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/update-required.jpg" alt="Update required, with only Download update" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Required: no Later</figcaption></figure>
@@ -281,9 +290,10 @@
   <!-- 7 · Fix 6 receipt photo -->
   <section class="slide" aria-label="Fix 6: receipt photo">
     <div class="wrap">
-      <p class="kicker">Fix 6 of 8 · database + app</p>
+      <p class="kicker">Fix 6 of 8 · PR #37 · database + app</p>
       <h2>Photo of the store receipt</h2>
-      <div class="what">The rider enters what they paid and takes a photo of the receipt, or of the items if there is none. The customer sees both.</div>
+      <div class="before"><span class="lbl">Before</span>“Bayad sa store” asked only for the amount. The customer had no proof of what the rider paid.</div>
+      <div class="what"><span class="lbl">Now</span>The rider enters what they paid and takes a photo of the receipt, or of the items if there is none. The customer sees both.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/receipt-sheet.jpg" alt="Bayad sa store sheet with amount, Picture ng resibo and Walang resibo" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Rider: amount + photo</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/receipt-track.jpg" alt="Customer Track with store receipt ₱199.00, photo, and To pay ₱268.00" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Customer: receipt + total to pay</figcaption></figure>
@@ -295,9 +305,10 @@
   <!-- 8 · Fix 7 messages above sheets -->
   <section class="slide" aria-label="Fix 7: messages above sheets">
     <div class="wrap">
-      <p class="kicker">Fix 7 of 8 · app only</p>
+      <p class="kicker">Fix 7 of 8 · PR #38 · app only</p>
       <h2>Messages show on top</h2>
-      <div class="what">Error and info messages used to hide behind open sheets, so taps seemed to do nothing.</div>
+      <div class="before"><span class="lbl">Before</span>Error and info messages raised while a sheet was open were hidden behind it, so taps seemed to do nothing.</div>
+      <div class="what"><span class="lbl">Now</span>Messages show on top of any open sheet.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/toast-sheet.jpg" alt="Error message shown above the Bayad sa store sheet" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Above the receipt sheet</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/toast-login.jpg" alt="Login error shown in red inside the Continue with sheet" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Login error inside the sheet</figcaption></figure>
@@ -309,9 +320,10 @@
   <!-- 9 · Fix 8 app gaps -->
   <section class="slide" aria-label="Fix 8: app gaps">
     <div class="wrap">
-      <p class="kicker">Fix 8 of 8 · database + app + admin</p>
+      <p class="kicker">Fix 8 of 8 · PR #39 · database + app + admin</p>
       <h2>Smaller gaps closed</h2>
-      <div class="what">Consent box and “Referred by” on the rider application, a working Refresh while under review, a Terms page, and an admin cancel with a reason that warns when the rider already bought the items.</div>
+      <div class="before"><span class="lbl">Before</span>A stuck order needed SQL to cancel. Refresh gave no feedback. No consent step for rider documents. Terms &amp; privacy said “coming soon”. Referrals tracked by hand.</div>
+      <div class="what"><span class="lbl">Now</span>Admin cancel with a reason (warns when the rider already bought the items), a consent box and “Referred by” on the rider application, a Refresh that answers, and a Terms page.</div>
       <div class="shots three">
         <figure><button type="button" data-lb><img src="img/gaps-consent.jpg" alt="Rider application consent checkbox before Submit application" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Consent needed to submit</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/gaps-referred.jpg" alt="Rider application form with Referred by field" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>“Referred by” saved</figcaption></figure>
