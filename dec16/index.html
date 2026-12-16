@@ -102,18 +102,11 @@
   .tested.warn .tick { background: var(--med); }
   .hint { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; }
 
-  /* stories */
-  .stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .story { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
-  .story header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-  .story .id { font-weight: 800; font-size: 15px; }
-  .story .t { font-weight: 700; font-size: 15.5px; width: 100%; }
-  .story p { margin: 0; font-size: 14.5px; color: #3C3029; }
-  .story p + p { margin-top: 6px; }
-  .story .who { font-weight: 700; color: var(--ink); }
-  .story .src { font-size: 12px; color: var(--muted); margin-left: auto; }
 
   /* bug detail */
+  .scene { background: var(--alt); border-radius: 14px; padding: 10px 12px 11px; font-size: 15px; margin: 0 0 14px; color: #3C3029; }
+  .scene .lbl { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+  .scene .who { font-weight: 700; color: var(--ink); }
   .steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
   .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; }
   .steps .n { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
@@ -297,51 +290,12 @@
     </div>
   </section>
 
-  <!-- 10 · Seven new bugs as stories -->
-  <section class="slide" aria-label="Seven new bugs">
-    <div class="wrap">
-      <p class="kicker">What the test found</p>
-      <h2>7 new bugs, as our users would meet them</h2>
-      <p class="lead">Six were already in the app before Dec 16. Only F2 comes from the new fixes.</p>
-      <ol class="stories">
-        <li class="story">
-          <header><span class="id">F6</span><span class="chip high">High</span><span class="t">The phone that never rests</span></header>
-          <p><span class="who">Rider Jun</span> opens the app and waits for orders on Home. He touches nothing, but his phone asks our server for data <b>40 to 170 times a second</b>. His load and battery drain, and a few riders like him use up our server limits.</p>
-        </li>
-        <li class="story">
-          <header><span class="id">F1</span><span class="chip high">High</span><span class="t">Two prices for one delivery</span></header>
-          <p><span class="who">Customer Ana</span> orders from Boac Public Market to Mogpog. Jun is offered ₱69. Ana’s “Rider found” screen says <b>₱45</b>. At the door Jun asks for ₱24 more, and Ana thinks he is overcharging.</p>
-        </li>
-        <li class="story">
-          <header><span class="id">F5</span><span class="chip med">Medium</span><span class="t">The Skip button</span></header>
-          <p>Jun buys about ₱1,500 of items. Instead of entering the amount and a receipt photo, he taps <b>Skip</b>. Ana sees no receipt and no total, so she can’t check what she is asked to pay, and we never record what was spent.</p>
-        </li>
-        <li class="story">
-          <header><span class="id">F7</span><span class="chip med">Medium</span><span class="t">Typing blind</span></header>
-          <p>Ana logs in and taps Password. <b>The keyboard covers the box.</b> She can’t see what she types, and one tap lands on the “g” key, so her password goes into the email box. Long forms like the rider application are worse.</p>
-        </li>
-        <li class="story">
-          <header><span class="id">F2</span><span class="chip med">Medium</span><span class="t">The missing warning</span></header>
-          <p>An <span class="who">admin</span> cancels an order after Jun has already paid the store. The cancel screen should warn “the rider already bought the items”. <b>It never does.</b></p>
-        </li>
-        <li class="story">
-          <header><span class="id">F3</span><span class="chip low">Low</span><span class="t">No time on the receipt</span></header>
-          <p>The admin opens an order to see <b>when</b> Jun bought the items. The “Items bought” time is always empty.</p>
-        </li>
-        <li class="story">
-          <header><span class="id">F4</span><span class="chip low">Low</span><span class="t">The button that does nothing</span></header>
-          <p>A customer whose saved number starts with +63 taps “Find a rider”. Nothing happens, except a 2-second message at the bottom: “Enter an 11-digit mobile number”. Seen mostly with test data.</p>
-        </li>
-      </ol>
-      <p class="note">The next four slides show F6, F1, F5 and F7 in detail.</p>
-    </div>
-  </section>
-
   <!-- 11 · F6 -->
   <section class="slide" aria-label="F6: rider Home reloads non-stop">
     <div class="wrap">
       <p class="kicker">F6 · High · in the app since Oct 29</p>
       <h2>The rider Home screen never stops reloading</h2>
+      <div class="scene"><span class="lbl">Scenario</span><span class="who">Rider Jun</span> opens the app and waits for orders on Home. He touches nothing, but his phone asks our server for data <b>40 to 170 times a second</b>. His load and battery drain, and a few riders like him use up our server limits.</div>
       <div class="vs">
         <div class="r"><b>40–170</b><span>requests a second, signed in as a <b>rider</b></span></div>
         <div><b>≈ 0</b><span>requests a second, same phone as a <b>customer</b></span></div>
@@ -360,6 +314,7 @@
     <div class="wrap">
       <p class="kicker">F1 · High · in the app before Dec 16</p>
       <h2>The customer is told the wrong fee</h2>
+      <div class="scene"><span class="lbl">Scenario</span><span class="who">Customer Ana</span> orders from Boac Public Market to Mogpog. Rider Jun is offered ₱69, but Ana’s “Rider found” screen says <b>₱45</b>. At the door Jun asks for ₱24 more, and Ana thinks he is overcharging.</div>
       <div class="big"><b>₱24</b><span>short at the door, on a ₱69 delivery</span></div>
       <div class="shots three">
         <figure><button type="button" data-lb><img src="img/f1-offer.jpg" alt="Rider offer ₱69.00, circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Rider offered ₱69</figcaption></figure>
@@ -378,6 +333,7 @@
     <div class="wrap">
       <p class="kicker">F5 · Medium · needs a team decision</p>
       <h2>“Skip” gets around the receipt rule</h2>
+      <div class="scene"><span class="lbl">Scenario</span><span class="who">Rider Jun</span> buys about ₱1,500 of items. Instead of entering the amount and a receipt photo, he taps <b>Skip</b>. Ana sees no receipt and no total, so she can’t check what she is asked to pay, and we never record what was spent.</div>
       <div class="shots three">
         <figure><button type="button" data-lb><img src="img/f5-sheet.jpg" alt="Bayad sa store sheet with the Skip button circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Save needs amount + photo. Skip needs nothing</figcaption></figure>
         <figure><button type="button" data-lb><img src="img/f5-rider.jpg" alt="Rider screen after Skip with a small cut-off button circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Rider: only a tiny “Ilagay ang b…” left</figcaption></figure>
@@ -392,6 +348,7 @@
     <div class="wrap">
       <p class="kicker">F7 · Medium · every Android form</p>
       <h2>The keyboard covers the field you type in</h2>
+      <div class="scene"><span class="lbl">Scenario</span><span class="who">Customer Ana</span> logs in and taps Password. <b>The keyboard covers the box.</b> She can’t see what she types, and one tap lands on the “g” key, so her password goes into the email box. Long forms like the rider application are worse.</div>
       <div class="shots">
         <figure><button type="button" data-lb><img src="img/f7-keyboard.jpg" alt="Login screen: the Password field has focus but is hidden under the keyboard" width="540" height="1200" loading="lazy"></button><figcaption>Password has focus, but it is under the keyboard</figcaption></figure>
         <div>
@@ -402,6 +359,37 @@
           </ol>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- F2 + F3 -->
+  <section class="slide" aria-label="F2 and F3: admin never learns the rider already bought">
+    <div class="wrap">
+      <p class="kicker">F2 · Medium · F3 · Low · admin site</p>
+      <h2>Admin never learns the rider already bought the items</h2>
+      <div class="scene"><span class="lbl">Scenario</span>An <span class="who">admin</span> cancels an order after rider Jun has already paid the store. The cancel screen should warn “the rider already bought the items”. <b>It never does</b>, and the order’s “Items bought” time is always empty, so the admin can’t tell when he bought them.</div>
+      <ol class="steps">
+        <li><span class="n">?</span><span>Both depend on the “items bought” time, and nothing ever saves it.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>F3 fix:</b> the server saves the time when the order becomes “Items purchased”.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>F2 fix:</b> the warning also checks the order status. F2 comes from my Dec 16 fix, so I’ll fix it in that branch.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- F4 -->
+  <section class="slide" aria-label="F4: a saved +63 number blocks Find a rider">
+    <div class="wrap">
+      <p class="kicker">F4 · Low · in the app before Dec 16</p>
+      <h2>A saved +63 number blocks “Find a rider”</h2>
+      <div class="scene"><span class="lbl">Scenario</span><span class="who">Customer Ana</span>’s saved number starts with +63. She fills in her Pabili list and taps <b>Find a rider</b>. Nothing happens, except a 2-second message at the bottom: “Enter an 11-digit mobile number”.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/f4-prefilled.jpg" alt="Pabili form with the mobile number prefilled as +6390983744, circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Saved number filled in, cut off</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/f4-toast.jpg" alt="Message: Enter an 11-digit mobile number (e.g. 09171234567)." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Refused, far from the field</figcaption></figure>
+      </div>
+      <ol class="steps">
+        <li><span class="n">?</span><span>Seen mostly with test data: real users type 09…, and typing by hand works.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>Fix:</b> turn +63 into 0 when the form fills in the saved number.</span></li>
+      </ol>
     </div>
   </section>
 
