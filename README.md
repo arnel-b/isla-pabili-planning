@@ -65,3 +65,8 @@ To update it later, edit `index.html` and upload or push it again. GitHub Pages 
 - **Navigation:** buttons, arrow, Home and End keys, swipe left and right, deep links (`#7`), and both ends of the deck.
 - **Accessibility:** hidden slides are skipped by keyboard and screen readers, and the reduced-motion setting turns off all animation.
 - **Errors:** no console errors.
+
+## Other pages
+
+- `agenda/`: Nov 20 online meeting agenda.
+- `dec16/`: Dec 16 fixes and phone test, a 14-slide portrait deck for phones. It shows how we tested, the 8 fixes with screenshots, the 7 new bugs as short stories, and details for F6, F1, F5 and F7. Screenshots are in `dec16/img/`. Tap a screenshot to enlarge it.

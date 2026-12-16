@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#221A15">
+<meta name="description" content="IslaPabili Dec 16: eight fixes, a real-phone test, and seven new bugs.">
+<title>IslaPabili · Dec 16 fixes and phone test</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B93C0B'/%3E%3Cpath d='M18 24h28l-3 24H21z' fill='%23FBF6EE'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FBF6EE;
+    --alt: #F3E9DA;
+    --card: #ffffff;
+    --line: #E6D9C5;
+    --ink: #221A15;
+    --muted: #6B5D52;
+    --accent: #B93C0B;
+    --ok: #1D7A4A;
+    --high: #B41E1E;
+    --med: #9A5200;
+    --low: #4F5B68;
+    --nav-h: 64px;
+    --pad: clamp(16px, 5vw, 28px);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+  }
+  .deck { position: fixed; inset: 0; height: 100dvh; touch-action: pan-y; }
+  .progress { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--alt); z-index: 5; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 0 4px 4px 0; transition: width .4s var(--ease); }
+
+  .slide {
+    position: absolute; inset: 4px 0 var(--nav-h) 0;
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 20px var(--pad) 28px;
+    opacity: 0; transform: translateX(6%); pointer-events: none;
+    transition: opacity .35s var(--ease), transform .35s var(--ease);
+  }
+  .slide.is-before { transform: translateX(-6%); }
+  .slide.is-active { opacity: 1; transform: none; pointer-events: auto; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  h1, h2 { margin: 0 0 8px; line-height: 1.15; letter-spacing: -.01em; }
+  h1 { font-size: clamp(26px, 7.5vw, 34px); }
+  h2 { font-size: clamp(23px, 6.6vw, 30px); }
+  .lead { font-size: 16px; color: var(--muted); margin: 0 0 16px; }
+  .brand { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .brand b { color: var(--ink); }
+
+  /* chips */
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--alt); color: var(--ink); vertical-align: middle; }
+  .chip.high { background: #FBE3E0; color: var(--high); }
+  .chip.med { background: #FBEBD5; color: var(--med); }
+  .chip.low { background: #E7EBEF; color: var(--low); }
+  .chip.ok { background: #DDF1E5; color: var(--ok); }
+
+  /* how we tested */
+  .flow { display: grid; gap: 8px; margin: 6px 0 18px; }
+  .node { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .node .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--alt); font-size: 24px; }
+  .node.server { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .node.server .ico { background: #3A2E26; }
+  .node.server small { color: #D9CBB8; }
+  .node b { display: block; font-size: 17px; }
+  .node small { color: var(--muted); font-size: 13.5px; }
+  .arrow { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
+  .rounds { display: grid; gap: 8px; margin: 0 0 16px; }
+  .round { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; background: var(--alt); border-radius: 14px; padding: 10px 12px; font-size: 15px; }
+  .round .n { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+  .stat span { font-size: 13.5px; color: var(--muted); }
+  .stat.good b { color: var(--ok); }
+  .stat.bad b { color: var(--high); }
+  .note { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
+
+  /* fix slides */
+  .what { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 10px 12px; font-size: 15px; margin: 0 0 14px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+  .shots.three { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  figure { margin: 0; }
+  figure button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(34,26,21,.10); background: var(--alt); }
+  figcaption { font-size: 13px; line-height: 1.3; margin-top: 6px; color: var(--ink); }
+  figcaption .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; margin-right: 4px; vertical-align: 1px; }
+  .shots.three figcaption { font-size: 12px; }
+  .tested { display: flex; gap: 10px; align-items: flex-start; background: #EEF7F1; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .tested .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 1px; }
+  .tested.warn { background: #FBF0DF; }
+  .tested.warn .tick { background: var(--med); }
+  .hint { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+
+  /* stories */
+  .stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .story { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .story header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .story .id { font-weight: 800; font-size: 15px; }
+  .story .t { font-weight: 700; font-size: 15.5px; width: 100%; }
+  .story p { margin: 0; font-size: 14.5px; color: #3C3029; }
+  .story p + p { margin-top: 6px; }
+  .story .who { font-weight: 700; color: var(--ink); }
+  .story .src { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* bug detail */
+  .steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 15px; }
+  .steps .n { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+  .steps li.fix .n { background: var(--ok); }
+  .big { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 12px; flex-wrap: wrap; }
+  .big b { font-size: 46px; line-height: 1; letter-spacing: -.03em; color: var(--high); }
+  .big span { color: var(--muted); font-size: 15px; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+  .vs div { border-radius: 14px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); }
+  .vs > div > b { display: block; font-size: 28px; line-height: 1.05; }
+  .vs span { font-size: 13px; color: var(--muted); }
+  .vs .r > b { color: var(--high); }
+  .chart { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 6px; margin: 0 0 12px; }
+  .chart img { display: block; width: 100%; height: auto; border: 0; box-shadow: none; }
+
+  /* nav */
+  .nav {
+    position: absolute; left: 0; right: 0; bottom: 0; height: var(--nav-h);
+    padding: 0 var(--pad) env(safe-area-inset-bottom);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--ink); color: var(--bg);
+  }
+  .nav button { font: inherit; font-size: 15px; font-weight: 700; color: inherit; background: #3A2E26; border: 0; border-radius: 12px; padding: 10px 16px; min-width: 88px; cursor: pointer; }
+  .nav button.primary { background: var(--accent); }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .count { font-size: 14px; color: #D9CBB8; font-variant-numeric: tabular-nums; }
+  .nav button:focus-visible, figure button:focus-visible { outline: 3px solid #F0A36F; outline-offset: 2px; }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 20; background: rgba(20,15,12,.94); display: none; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+  .lb p { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; color: #D9CBB8; font-size: 13px; }
+
+  @media (min-width: 700px) { .slide { padding-top: 32px; } }
+  @media (prefers-reduced-motion: reduce) { .slide, .progress span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="progress"><span id="bar"></span></div>
+
+  <!-- 1 · How we tested -->
+  <section class="slide" aria-label="How we tested">
+    <div class="wrap">
+      <p class="brand"><b>IslaPabili</b> · Dec 16 fixes and phone test</p>
+      <p class="kicker">How we tested</p>
+      <h1>A real phone and an emulator, on the same order</h1>
+      <div class="flow">
+        <div class="node"><div class="ico" aria-hidden="true">📱</div><div><b>Pixel 4a · release APK</b><small>Like a real user’s phone</small></div></div>
+        <div class="arrow" aria-hidden="true">⇅</div>
+        <div class="node server"><div class="ico" aria-hidden="true">🗄️</div><div><b>Local test server</b><small>Copy of our database with all 8 fixes. Test accounts only, never the live app.</small></div></div>
+        <div class="arrow" aria-hidden="true">⇅</div>
+        <div class="node"><div class="ico" aria-hidden="true">💻</div><div><b>Emulator · debug build</b><small>The second user, recorded on every tap</small></div></div>
+      </div>
+      <div class="rounds">
+        <div class="round"><span class="n">1</span><span>Phone is the <b>rider</b>, emulator the <b>customer</b></span></div>
+        <div class="round"><span class="n">2</span><span>Roles swapped: phone orders, emulator delivers</span></div>
+        <div class="round"><span class="n">3</span><span>Delete account, rider application, update prompts</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat good"><b>18/18</b><span>checks passed</span></div>
+        <div class="stat bad"><b>7</b><span>new bugs found</span></div>
+      </div>
+      <p class="note">Every money step was checked from both sides: what the rider is offered, what the customer is told, and what the database saved.</p>
+      <p class="hint">Swipe or tap Next · tap a screenshot to enlarge</p>
+    </div>
+  </section>
+
+  <!-- 2 · Fix 1 fee -->
+  <section class="slide" aria-label="Fix 1: delivery fee checked on the server">
+    <div class="wrap">
+      <p class="kicker">Fix 1 of 8 · database</p>
+      <h2>The delivery fee is checked on the server</h2>
+      <div class="what">The fee saved on an order now always follows our fare table, whatever the phone sends.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/fee-offer.jpg" alt="Rider offer showing ₱69.00" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Rider is offered ₱69</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/fee-track.jpg" alt="Customer Track showing delivery fee ₱69.00 and To pay ₱419.00" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Customer’s Track: same ₱69</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>Checkout estimate ₱69 = saved ₱69 = rider offer ₱69, in both rounds.</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · Fix 2 order rules -->
+  <section class="slide" aria-label="Fix 2: order and commission rules">
+    <div class="wrap">
+      <p class="kicker">Fix 2 of 8 · database</p>
+      <h2>Tighter order rules</h2>
+      <div class="what">No cancel once the rider accepts. A delivered order stays final. Commission is always posted. Admin-only tools stay admin-only.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/cancel-none.jpg" alt="Customer order sheet after the rider accepted, with no cancel button" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>After accept: no Cancel button</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/commission.jpg" alt="Rider Earnings: Weekly Remittance, pending ₱10.35" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>15% commission posted: ₱10.35 pending</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>₱69 fee → ₱10.35 commission owed right after “Order Received”.</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · Fix 3 remit -->
+  <section class="slide" aria-label="Fix 3: remit with send to and reference">
+    <div class="wrap">
+      <p class="kicker">Fix 3 of 8 · database + app</p>
+      <h2>Remit: “Send to” and a reference number</h2>
+      <div class="what">The rider sees our GCash or Maya number. A reference number is required and can’t be used twice. Suspended riders can still remit.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/remit-sendto.jpg" alt="Remit form showing Send to 09171234567, IslaPabili Test Payee, and a reference number field" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>“Send to” number and name, reference field</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/remit-dupe.jpg" alt="Error: This reference number was already used for a remittance." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Reused reference refused</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>Form kept its entries after switching to another app and back.</span></div>
+    </div>
+  </section>
+
+  <!-- 5 · Fix 4 delete -->
+  <section class="slide" aria-label="Fix 4: delete my account">
+    <div class="wrap">
+      <p class="kicker">Fix 4 of 8 · database + app · needed for Google Play</p>
+      <h2>Delete my account, inside the app</h2>
+      <div class="what">Profile → Help &amp; support → Delete my account. Type DELETE to confirm. Personal details are removed; past orders stay without them.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/delete-refused.jpg" alt="Error: You have an order in progress. Finish or cancel it first, then try again." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Refused while an order is open</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/delete-dialog.jpg" alt="Delete your account dialog listing what is deleted" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>No open order: deleted, signed out</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>After delete, the account can’t log in and its details are gone.</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · Fix 5 update prompts -->
+  <section class="slide" aria-label="Fix 5: update prompts">
+    <div class="wrap">
+      <p class="kicker">Fix 5 of 8 · app only</p>
+      <h2>Update prompts that work</h2>
+      <div class="what">A newer build shows “Update available” with Later. A build that is too old must update. Login errors now show where you can see them.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/update-optional.jpg" alt="Update available, with Download update and Later" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Optional: “Later” waits 24 h</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/update-required.jpg" alt="Update required, with only Download update" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Required: no Later</figcaption></figure>
+      </div>
+      <div class="tested warn"><span class="tick">!</span><span>Prompts passed. The real Google login still needs a test on a Play build.</span></div>
+    </div>
+  </section>
+
+  <!-- 7 · Fix 6 receipt photo -->
+  <section class="slide" aria-label="Fix 6: receipt photo">
+    <div class="wrap">
+      <p class="kicker">Fix 6 of 8 · database + app</p>
+      <h2>Photo of the store receipt</h2>
+      <div class="what">The rider enters what they paid and takes a photo of the receipt, or of the items if there is none. The customer sees both.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/receipt-sheet.jpg" alt="Bayad sa store sheet with amount, Picture ng resibo and Walang resibo" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Rider: amount + photo</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/receipt-track.jpg" alt="Customer Track with store receipt ₱199.00, photo, and To pay ₱268.00" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Customer: receipt + total to pay</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>Real camera on the phone. Save without a photo is refused (but see bug F5).</span></div>
+    </div>
+  </section>
+
+  <!-- 8 · Fix 7 messages above sheets -->
+  <section class="slide" aria-label="Fix 7: messages above sheets">
+    <div class="wrap">
+      <p class="kicker">Fix 7 of 8 · app only</p>
+      <h2>Messages show on top</h2>
+      <div class="what">Error and info messages used to hide behind open sheets, so taps seemed to do nothing.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/toast-sheet.jpg" alt="Error message shown above the Bayad sa store sheet" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Above the receipt sheet</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/toast-login.jpg" alt="Login error shown in red inside the Continue with sheet" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Login error inside the sheet</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>Seen on the phone and the emulator.</span></div>
+    </div>
+  </section>
+
+  <!-- 9 · Fix 8 app gaps -->
+  <section class="slide" aria-label="Fix 8: app gaps">
+    <div class="wrap">
+      <p class="kicker">Fix 8 of 8 · database + app + admin</p>
+      <h2>Smaller gaps closed</h2>
+      <div class="what">Consent box and “Referred by” on the rider application, a working Refresh while under review, a Terms page, a COD-only message, and an admin cancel with a reason.</div>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/gaps-consent.jpg" alt="Rider application consent checkbox before Submit application" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Consent needed to submit</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/gaps-referred.jpg" alt="Rider application form with Referred by field" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>“Referred by” saved</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/gaps-refresh.jpg" alt="Message: Under review pa rin. Aabisuhan ka namin kapag may desisyon na." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">3</span>Refresh: “Under review pa rin”</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/gaps-cod.jpg" alt="Message: Cash on delivery (COD) is the only payment method for now." width="540" height="1200" loading="lazy"></button><figcaption><span class="num">4</span>Payment methods: COD only</figcaption></figure>
+      </div>
+      <div class="tested"><span class="tick">✓</span><span>All seen on a fresh test account.</span></div>
+    </div>
+  </section>
+
+  <!-- 10 · Seven new bugs as stories -->
+  <section class="slide" aria-label="Seven new bugs">
+    <div class="wrap">
+      <p class="kicker">What the test found</p>
+      <h2>7 new bugs, as our users would meet them</h2>
+      <p class="lead">Six were already in the app before Dec 16. Only F2 comes from the new fixes.</p>
+      <ol class="stories">
+        <li class="story">
+          <header><span class="id">F6</span><span class="chip high">High</span><span class="t">The phone that never rests</span></header>
+          <p><span class="who">Rider Jun</span> opens the app and waits for orders on Home. He touches nothing, but his phone asks our server for data <b>40 to 170 times a second</b>. His load and battery drain, and a few riders like him use up our server limits.</p>
+        </li>
+        <li class="story">
+          <header><span class="id">F1</span><span class="chip high">High</span><span class="t">Two prices for one delivery</span></header>
+          <p><span class="who">Customer Ana</span> orders from Boac Public Market to Mogpog. Jun is offered ₱69. Ana’s “Rider found” screen says <b>₱45</b>. At the door Jun asks for ₱24 more, and Ana thinks he is overcharging.</p>
+        </li>
+        <li class="story">
+          <header><span class="id">F5</span><span class="chip med">Medium</span><span class="t">The Skip button</span></header>
+          <p>Jun buys about ₱1,500 of items. Instead of entering the amount and a receipt photo, he taps <b>Skip</b>. Ana sees no receipt and no total, so she can’t check what she is asked to pay, and we never record what was spent.</p>
+        </li>
+        <li class="story">
+          <header><span class="id">F7</span><span class="chip med">Medium</span><span class="t">Typing blind</span></header>
+          <p>Ana logs in and taps Password. <b>The keyboard covers the box.</b> She can’t see what she types, and one tap lands on the “g” key, so her password goes into the email box. Long forms like the rider application are worse.</p>
+        </li>
+        <li class="story">
+          <header><span class="id">F2</span><span class="chip med">Medium</span><span class="t">The missing warning</span></header>
+          <p>An <span class="who">admin</span> cancels an order after Jun has already paid the store. The cancel screen should warn “the rider already bought the items”. <b>It never does.</b></p>
+        </li>
+        <li class="story">
+          <header><span class="id">F3</span><span class="chip low">Low</span><span class="t">No time on the receipt</span></header>
+          <p>The admin opens an order to see <b>when</b> Jun bought the items. The “Items bought” time is always empty.</p>
+        </li>
+        <li class="story">
+          <header><span class="id">F4</span><span class="chip low">Low</span><span class="t">The button that does nothing</span></header>
+          <p>A customer whose saved number starts with +63 taps “Find a rider”. Nothing happens, except a 2-second message at the bottom: “Enter an 11-digit mobile number”. Seen mostly with test data.</p>
+        </li>
+      </ol>
+      <p class="note">The next four slides show F6, F1, F5 and F7 in detail.</p>
+    </div>
+  </section>
+
+  <!-- 11 · F6 -->
+  <section class="slide" aria-label="F6: rider Home reloads non-stop">
+    <div class="wrap">
+      <p class="kicker">F6 · High · in the app since Oct 29</p>
+      <h2>The rider Home screen never stops reloading</h2>
+      <div class="vs">
+        <div class="r"><b>40–170</b><span>requests a second, signed in as a <b>rider</b></span></div>
+        <div><b>≈ 0</b><span>requests a second, same phone as a <b>customer</b></span></div>
+      </div>
+      <figure class="chart"><button type="button" data-lb><img src="img/f6-chart.png" alt="Line chart of requests per second on the test server. Real phone as rider: 40 to 166 a second from 19:54 to 20:57, then about 0 as a customer. Emulator: about 0 as a customer until 20:57, then 60 to 168 a second as a rider." width="792" height="726" loading="lazy"></button></figure>
+      <ol class="steps">
+        <li><span class="n">1</span><span>Home asks for the rider profile again each time it shows.</span></li>
+        <li><span class="n">2</span><span>The profile always comes back as a “new” object, so Home thinks it changed and shows again.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>Fix:</b> keep the old profile when nothing changed. A small change in one place; then measure again the same way.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 12 · F1 -->
+  <section class="slide" aria-label="F1: customer is told the wrong fee">
+    <div class="wrap">
+      <p class="kicker">F1 · High · in the app before Dec 16</p>
+      <h2>The customer is told the wrong fee</h2>
+      <div class="big"><b>₱24</b><span>short at the door, on a ₱69 delivery</span></div>
+      <div class="shots three">
+        <figure><button type="button" data-lb><img src="img/f1-offer.jpg" alt="Rider offer ₱69.00, circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Rider offered ₱69</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/f1-found.jpg" alt="Customer Rider found card: delivery fee ₱45.00, 0.0 km away, circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Customer told ₱45</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/f1-orders.jpg" alt="Customer order sheet: Amount ₱69.00, circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">3</span>One tap later: ₱69</figcaption></figure>
+      </div>
+      <ol class="steps">
+        <li><span class="n">?</span><span>“Rider found” works the fee out again, measuring from the centre of the drop-off town instead of from the store.</span></li>
+        <li class="fix"><span class="n">✓</span><span><b>Fix:</b> show the fee saved on the order.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 13 · F5 -->
+  <section class="slide" aria-label="F5: Skip gets around the receipt rule">
+    <div class="wrap">
+      <p class="kicker">F5 · Medium · needs a team decision</p>
+      <h2>“Skip” gets around the receipt rule</h2>
+      <div class="shots three">
+        <figure><button type="button" data-lb><img src="img/f5-sheet.jpg" alt="Bayad sa store sheet with the Skip button circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">1</span>Save needs amount + photo. Skip needs nothing</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/f5-rider.jpg" alt="Rider screen after Skip with a small cut-off button circled" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">2</span>Rider: only a tiny “Ilagay ang b…” left</figcaption></figure>
+        <figure><button type="button" data-lb><img src="img/f5-track.jpg" alt="Customer Track showing only the delivery fee, circled, with no receipt or total" width="540" height="1200" loading="lazy"></button><figcaption><span class="num">3</span>Customer: no receipt, no total</figcaption></figure>
+      </div>
+      <div class="tested warn"><span class="tick">?</span><span><b>For the team:</b> remove Skip, or keep it only for “Walang resibo” with a photo of the items?</span></div>
+    </div>
+  </section>
+
+  <!-- 14 · F7 -->
+  <section class="slide" aria-label="F7: keyboard covers the field">
+    <div class="wrap">
+      <p class="kicker">F7 · Medium · every Android form</p>
+      <h2>The keyboard covers the field you type in</h2>
+      <div class="shots">
+        <figure><button type="button" data-lb><img src="img/f7-keyboard.jpg" alt="Login screen: the Password field has focus but is hidden under the keyboard" width="540" height="1200" loading="lazy"></button><figcaption>Password has focus, but it is under the keyboard</figcaption></figure>
+        <div>
+          <ol class="steps">
+            <li><span class="n">1</span><span>Login, Pabili, checkout, rider application, remit, receipt.</span></li>
+            <li><span class="n">2</span><span>Only 4 of 32 sheets move up for the keyboard.</span></li>
+            <li class="fix"><span class="n">✓</span><span><b>Fix:</b> one shared “scroll to the field” in the common screen and sheet, then check each form on a phone.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav" aria-label="Slides">
+    <button type="button" id="prev">Back</button>
+    <span class="count"><span id="cur">1</span> / <span id="total">1</span></span>
+    <button type="button" id="next" class="primary"><span id="nextLabel">Next</span></button>
+  </nav>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot"><img id="lbImg" alt=""><p>Tap anywhere to close</p></div>
+<div class="sr-only" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var bar = document.getElementById('bar');
+  var cur = document.getElementById('cur');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var nextLabel = document.getElementById('nextLabel');
+  var live = document.getElementById('live');
+  var total = slides.length;
+  var index = -1;
+  document.getElementById('total').textContent = total;
+
+  function fromHash() {
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    return isNaN(n) ? 0 : n - 1;
+  }
+
+  function go(n, announce) {
+    n = Math.max(0, Math.min(total - 1, n));
+    if (n === index) return;
+    index = n;
+    slides.forEach(function (s, k) {
+      var active = k === n;
+      s.classList.toggle('is-active', active);
+      s.classList.toggle('is-before', k < n);
+      s.setAttribute('aria-hidden', active ? 'false' : 'true');
+      if ('inert' in s) s.inert = !active;
+    });
+    slides[n].scrollTop = 0;
+    cur.textContent = n + 1;
+    bar.style.width = ((n + 1) / total * 100) + '%';
+    prev.disabled = n === 0;
+    next.disabled = n === total - 1;
+    nextLabel.textContent = n === total - 1 ? 'End' : 'Next';
+    if (history.replaceState) history.replaceState(null, '', '#' + (n + 1));
+    if (announce) live.textContent = slides[n].getAttribute('aria-label');
+  }
+
+  prev.addEventListener('click', function () { go(index - 1, true); });
+  next.addEventListener('click', function () { go(index + 1, true); });
+
+  // Lightbox: tap a screenshot to see it full screen.
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  function closeLb() { lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lb]'), function (b) {
+    var img = b.querySelector('img');
+    b.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+    b.addEventListener('click', function () {
+      lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', closeLb);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (lb.classList.contains('open')) { if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); closeLb(); } return; }
+    var t = e.target.tagName;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && t !== 'BUTTON')) { e.preventDefault(); go(index + 1, true); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(index - 1, true); }
+    else if (k === 'Home') { e.preventDefault(); go(0, true); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1, true); }
+  });
+
+  // Swipe: horizontal gestures change slides; vertical ones still scroll a tall slide.
+  var sx = 0, sy = 0, tracking = false;
+  var deck = document.getElementById('deck');
+  deck.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(index + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+
+  window.addEventListener('hashchange', function () { go(fromHash(), true); });
+  go(fromHash(), false);
+})();
+</script>
+</body>
+</html>
