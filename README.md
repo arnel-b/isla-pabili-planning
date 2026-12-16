@@ -69,4 +69,4 @@ To update it later, edit `index.html` and upload or push it again. GitHub Pages 
 ## Other pages
 
 - `agenda/`: Nov 20 online meeting agenda.
-- `dec16/`: Dec 16 fixes and phone test, a 17-slide portrait deck for phones. It shows how we tested, a divider page listing the 8 fixes (tap to jump), the fixes with screenshots, a divider page listing the 7 new bugs, then one page per bug (F6, F1, F5, F7, F2 + F3, F4), each starting with a short scenario. Screenshots are in `dec16/img/`. Tap a screenshot to enlarge it.
+- `dec16/`: Dec 16 fixes and phone test, a 17-slide portrait deck for phones. It shows how the test was done, a divider page listing the 8 fixes (tap to jump), the fixes with screenshots, a divider page listing the 7 new bugs, then one page per bug (F6, F1, F5, F7, F2 + F3, F4), each starting with a short scenario. Screenshots are in `dec16/img/`. Tap a screenshot to enlarge it.
